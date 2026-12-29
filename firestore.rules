@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Ver (leer): público, cualquiera con el link.
+    // Cargar / editar (escribir): solo con sesión iniciada.
+    match /{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+  }
+}
